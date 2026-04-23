@@ -1,0 +1,15 @@
+[Unit]
+Description=TokenGate — LLM API proxy with context compression
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/joao/.openclaw/workspace/token-gate
+ExecStart=/home/joao/.openclaw/workspace/token-gate/.venv/bin/python /home/joao/.openclaw/workspace/token-gate/main.py
+Restart=on-failure
+RestartSec=5
+Environment="PYTHONUNBUFFERED=1"
+Environment="KIMI_API_KEY=sk-your-key-here"
+
+[Install]
+WantedBy=default.target
